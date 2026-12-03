@@ -1,0 +1,53 @@
+# Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores, 7 GiB; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+# CFLAGS=-O3 -march=x86-64-v3 -fopenmp -Wall; Setup threads: 2
+## original
+== KI-20-Q16: N=256 d=7 m'=61 (n=1792, m=15616) p=53 k=4 L=2809 q=223665545813 (log2 37.70) sigma=32 r=6 t=29113 R=349356 threads=2
+setup: 5.72 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 42.95 ms
+encaps: 4.39 ms
+decaps: 3.75 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^32.57, threshold q/4 = 2^35.70; max ||k|| = 11812 (beta = sqrt(p) sigma sqrt(m) = 29112)
+## constant time
+== KI-20-Q16: N=256 d=7 m'=61 (n=1792, m=15616) p=53 k=4 L=2809 q=223665545813 (log2 37.70) sigma=32 r=6 t=29113 R=349356 threads=2
+constant-time build: CDT tables of 184, 40 entries (full scan); wide noise = 5 levels of y <- 6 y + z, z <- D(Z, 44.2991) (256 entries); eta = 5.578
+setup: 2.66 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 35.75 ms
+encaps: 6.69 ms
+decaps: 1.20 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^32.65, threshold q/4 = 2^35.70; max ||k|| = 11746 (beta = sqrt(p) sigma sqrt(m) = 29112)
+## original
+== KI-20-Q64: N=256 d=7 m'=75 (n=1792, m=19200) p=131 k=3 L=17161 q=169929479501 (log2 37.31) sigma=16 r=6 t=25376 R=304512 threads=2
+setup: 36.81 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 103.98 ms
+encaps: 5.02 ms
+decaps: 3.90 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^32.24, threshold q/4 = 2^35.31; max ||k|| = 10272 (beta = sqrt(p) sigma sqrt(m) = 25375)
+## constant time
+== KI-20-Q64: N=256 d=7 m'=75 (n=1792, m=19200) p=131 k=3 L=17161 q=169929479501 (log2 37.31) sigma=16 r=6 t=25376 R=304512 threads=2
+constant-time build: CDT tables of 96, 40 entries (full scan); wide noise = 5 levels of y <- 6 y + z, z <- D(Z, 38.6128) (224 entries); eta = 5.578
+setup: 17.45 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 83.88 ms
+encaps: 7.78 ms
+decaps: 1.42 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^32.24, threshold q/4 = 2^35.31; max ||k|| = 10234 (beta = sqrt(p) sigma sqrt(m) = 25375)
+## original
+== IBE-128-Q16: N=256 d=7 m'=77 (n=1792, m=19712) p=257 k=16 L=66049 q=342255555253 (log2 38.32) sigma=16 r=6 t=36013 R=432156 threads=2
+setup: 138.84 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 258.67 ms
+encaps: 6.22 ms
+decaps: 4.85 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^33.21, threshold q/4 = 2^36.32; max ||k|| = 14564 (beta = sqrt(p) sigma sqrt(m) = 36012)
+## constant time
+== IBE-128-Q16: N=256 d=7 m'=77 (n=1792, m=19712) p=257 k=16 L=66049 q=342255555253 (log2 38.32) sigma=16 r=6 t=36013 R=432156 threads=2
+constant-time build: CDT tables of 96, 40 entries (full scan); wide noise = 7 levels of y <- 4 y + z, z <- D(Z, 25.5391) (144 entries); eta = 5.578
+setup: 67.03 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 165.41 ms
+encaps: 8.15 ms
+decaps: 1.47 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^33.11, threshold q/4 = 2^36.32; max ||k|| = 14489 (beta = sqrt(p) sigma sqrt(m) = 36012)

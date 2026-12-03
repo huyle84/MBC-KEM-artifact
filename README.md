@@ -1,8 +1,7 @@
 # Artifact: parameters, sizes and comparisons of MBC-KEM
 
 Artifact for the paper "Tightly Secure Post-Quantum Key Insulation from Bounded-Collusion
-Module-Lattice IBE". Table numbers are those of the AsiaCCS version; the journal versions add the
-CCA variant (section "CCA variant" below).
+Module-Lattice IBE", including its chosen-ciphertext secure variant (section "CCA variant" below).
 
 ## Contents
 
@@ -81,7 +80,7 @@ declassifies only `U` and the ciphertext. It runs each parameter set at small di
 Memcheck then reports every branch or memory address that depends on secret data. Valgrind does
 not execute AVX-512, so the checked builds and the benchmarks use `-march=x86-64-v3` (AVX2).
 Two controls show that the check is sensitive: the earlier `mbckem.c` with the same marking
-(241 error contexts) and `mbckem_ct.c` with one planted secret-dependent branch (reported at that
+(more than 240 error contexts; 241 in the run of `ct_check.log`, the exact count depends on the toolchain) and `mbckem_ct.c` with one planted secret-dependent branch (reported at that
 line). Memcheck does not flag division; in the binary, `div` instructions act only on public data
 (initialisation, expansion of `A`, the Reed-Solomon encoding, constants derived from `q`, the
 harness).
@@ -121,7 +120,7 @@ The flooding moduli (Part 10) are computed with exact integer arithmetic: the le
 
 ## CCA variant
 
-The journal versions prove the Fujisaki-Okamoto variant `MBC-KEM-CCA` chosen-ciphertext secure in the
+The paper proves the Fujisaki-Okamoto variant `MBC-KEM-CCA` chosen-ciphertext secure in the
 random-oracle model. The proof needs a decapsulation failure bound of 2^-192, enough for 2^64
 random-oracle queries, instead of 2^-128. The parameter script selects these sets with
 `--kappa 192`:

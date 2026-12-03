@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Figures of the paper (MBC-KEM and the summed-key construction).
 
-Standard library only.  Run:  python3 params/mbc_params.py   (about two minutes)
+Standard library only.  Run:  python3 params/mbc_params.py   (about 20 seconds)
 
 Part 1  The three parameter sets of MBC-KEM, recomputed from the formulas of the paper.
 Part 2  Proposition C.1 (guessing with re-randomisation): targets, and the least m' at the
         moduli of Part 1, with d, q, sigma, r, t and the noise width 2rt of Part 1 all kept (the paper calls
-        this width theta from v8 on; the code keeps the name R).  Proposition C.1 applies Lemma 4.3 to A alone (ell = d rows);
+        this width theta; the code keeps the name R).  Proposition C.1 applies Lemma 4.3 to A alone (ell = d rows);
         Theorem 4.1 applies it to the augmented matrix (ell = d + 1 rows).
 Part 3  Matched search: least rank d for each sigma under Theorem 4.1 and under Proposition C.1,
         on a common statistical budget, with the user-key encoding width of each candidate.
@@ -21,7 +21,7 @@ Part 11 The integer one-bit baseline of Table 1.
 Part 12 The rank below the selected one, and the fixed-modulus instances under the primal count.
 
 With --kappa K the correctness target of Lemma 3.1 becomes 2^-K (default 128); K = 192 gives the CCA
-sets of the journal version.  With --sets-only the script prints the three selected sets and stops; adding
+sets of the CCA variant.  With --sets-only the script prints the three selected sets and stops; adding
 --json FILE writes them in the format of params_selected.json for estimator/run_mbc.py, e.g.
     python3 params/mbc_params.py --kappa 192 --sets-only --json params/params_cca.json
 With the option --emit-instances the script also writes estimator_instances.json, the list of
