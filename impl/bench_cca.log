@@ -1,0 +1,50 @@
+# Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores, 7 GiB; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+# CFLAGS=-O3 -march=x86-64-v3 -fopenmp -Wall; Setup threads: 2
+## CPA (mbckem_ct)
+== KI-20-Q16-CCA: N=256 d=7 m'=61 (n=1792, m=15616) p=53 k=4 L=2809 q=270917359717 (log2 37.98) sigma=32 r=6 t=29113 R=349356 threads=2
+constant-time build: CDT tables of 184, 40 entries (full scan); wide noise = 5 levels of y <- 6 y + z, z <- D(Z, 44.2991) (256 entries); eta = 5.578
+setup: 2.19 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 26.59 ms
+encaps: 5.14 ms
+decaps: 0.93 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^32.44, threshold q/4 = 2^35.98; max ||k|| = 11762 (beta = sqrt(p) sigma sqrt(m) = 29112)
+## CCA (mbckem_cca)
+== KI-20-Q16-CCA (CCA, FO with explicit rejection): N=256 d=7 m'=61 (n=1792, m=15616) p=53 k=4 L=2809 q=270917359717 (log2 37.98) sigma=32 r=6 t=29113 R=349356 threads=2
+setup: 2.24 s wall (2 threads)
+keygen (median of 50): 30.46 ms
+encaps: 6.52 ms
+decaps: 7.75 ms
+valid ciphertexts rejected: 0 / 50; wrong keys: 0; modified ciphertexts accepted: 0 / 50
+## CPA (mbckem_ct)
+== KI-20-Q64-CCA: N=256 d=7 m'=76 (n=1792, m=19456) p=131 k=3 L=17161 q=208568335669 (log2 37.60) sigma=16 r=6 t=25544 R=306528 threads=2
+constant-time build: CDT tables of 96, 40 entries (full scan); wide noise = 5 levels of y <- 6 y + z, z <- D(Z, 38.8684) (224 entries); eta = 5.578
+setup: 17.14 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 84.40 ms
+encaps: 7.96 ms
+decaps: 1.46 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^32.28, threshold q/4 = 2^35.60; max ||k|| = 10313 (beta = sqrt(p) sigma sqrt(m) = 25544)
+## CCA (mbckem_cca)
+== KI-20-Q64-CCA (CCA, FO with explicit rejection): N=256 d=7 m'=76 (n=1792, m=19456) p=131 k=3 L=17161 q=208568335669 (log2 37.60) sigma=16 r=6 t=25544 R=306528 threads=2
+setup: 16.46 s wall (2 threads)
+keygen (median of 50): 73.93 ms
+encaps: 7.21 ms
+decaps: 8.56 ms
+valid ciphertexts rejected: 0 / 50; wrong keys: 0; modified ciphertexts accepted: 0 / 50
+## CPA (mbckem_ct)
+== IBE-128-Q16-CCA: N=256 d=7 m'=78 (n=1792, m=19968) p=257 k=16 L=66049 q=419943607757 (log2 38.61) sigma=16 r=6 t=36246 R=434952 threads=2
+constant-time build: CDT tables of 96, 40 entries (full scan); wide noise = 7 levels of y <- 4 y + z, z <- D(Z, 25.7044) (152 entries); eta = 5.578
+setup: 63.03 s wall (2 threads)
+schoolbook check of U entries: ok
+keygen (median of 50): 165.52 ms
+encaps: 8.58 ms
+decaps: 1.50 ms
+decapsulation failures: 0 / 50 (x256 bits); largest |noise| = 2^33.10, threshold q/4 = 2^36.61; max ||k|| = 14635 (beta = sqrt(p) sigma sqrt(m) = 36245)
+## CCA (mbckem_cca)
+== IBE-128-Q16-CCA (CCA, FO with explicit rejection): N=256 d=7 m'=78 (n=1792, m=19968) p=257 k=16 L=66049 q=419943607757 (log2 38.61) sigma=16 r=6 t=36246 R=434952 threads=2
+setup: 64.52 s wall (2 threads)
+keygen (median of 50): 166.74 ms
+encaps: 9.26 ms
+decaps: 10.43 ms
+valid ciphertexts rejected: 0 / 50; wrong keys: 0; modified ciphertexts accepted: 0 / 50

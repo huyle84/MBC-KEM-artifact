@@ -1,0 +1,16 @@
+-O3  KI-20-Q16      ERROR SUMMARY: 0 errors | decapsulation failures: 0 / 3
+-O3  KI-20-Q64      ERROR SUMMARY: 0 errors | decapsulation failures: 0 / 3
+-O3  IBE-128-Q16    ERROR SUMMARY: 0 errors | decapsulation failures: 0 / 3
+-O2  KI-20-Q16      ERROR SUMMARY: 0 errors | decapsulation failures: 0 / 3
+-O2  KI-20-Q64      ERROR SUMMARY: 0 errors | decapsulation failures: 0 / 3
+-O2  IBE-128-Q16    ERROR SUMMARY: 0 errors | decapsulation failures: 0 / 3
+control, original mbckem.c: ERROR SUMMARY: 1283304 errors from 241 contexts
+control, planted branch: at 0x10B2FA: decaps (control_canary.c:345) ERROR SUMMARY: 3 errors 
+-O3  KI-20-Q16-CCA    ERROR SUMMARY: 0 errors | valid ciphertexts rejected: 0 / 3; wrong keys: 0; modified ciphertexts accepted: 0 / 3
+-O3  KI-20-Q64-CCA    ERROR SUMMARY: 0 errors | valid ciphertexts rejected: 0 / 3; wrong keys: 0; modified ciphertexts accepted: 0 / 3
+-O3  IBE-128-Q16-CCA  ERROR SUMMARY: 0 errors | valid ciphertexts rejected: 0 / 3; wrong keys: 0; modified ciphertexts accepted: 0 / 3
+-O2  KI-20-Q16-CCA    ERROR SUMMARY: 0 errors | valid ciphertexts rejected: 0 / 3; wrong keys: 0; modified ciphertexts accepted: 0 / 3
+-O2  KI-20-Q64-CCA    ERROR SUMMARY: 0 errors | valid ciphertexts rejected: 0 / 3; wrong keys: 0; modified ciphertexts accepted: 0 / 3
+-O2  IBE-128-Q16-CCA  ERROR SUMMARY: 0 errors | valid ciphertexts rejected: 0 / 3; wrong keys: 0; modified ciphertexts accepted: 0 / 3
+control, planted branch in CCA decapsulation: ERROR SUMMARY: 6 errors at 0x10CFD0: decaps_cca (control_cca.c:83) 
+constant-time check: no secret-dependent branches or addresses reported

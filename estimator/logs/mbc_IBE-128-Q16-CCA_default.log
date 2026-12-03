@@ -1,0 +1,7 @@
+LWEParameters(n=1792, q=419943607757, Xs=D(σ=2.39), Xe=D(σ=2.39), m=19968, tag='IBE-128-Q16-CCA')
+usvp                 :: rop: ≈2^163.4, red: ≈2^163.4, δ: 1.003568, β: 468, d: 3636, tag: usvp
+bdd                  :: rop: ≈2^162.1, red: ≈2^161.7, svp: ≈2^159.9, β: 462, η: 496, d: 3612, tag: bdd
+bdd_mitm_hybrid      :: rop: ≈2^nan, red: ≈2^nan, svp: ≈2^nan, β: 69, η: 2, ζ: 424, |S|: ≈2^inf, d: 1838, prob: ≈2^-14769.2, ↻: ≈2^nan, tag: hybrid
+dual                 :: rop: ≈2^166.3, mem: ≈2^108.7, m: 1898, β: 475, d: 3690, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^163.3, red: ≈2^163.3, guess: ≈2^152.6, β: 464, p: 9, ζ: 10, t: 30, β': 471, N: ≈2^96.7, m: 1792
+time 181s
