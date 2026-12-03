@@ -1,0 +1,8 @@
+# lattice-estimator commit 67e4e7d7f658b572128c22698a0fb6226e1e8358 (main, 27 Nov 2026); driver run_mbc.py; sageshim (mpmath)
+LWEParameters(n=1792, q=208568335669, Xs=D(σ=2.39), Xe=D(σ=2.39), m=19456, tag='KI-20-Q64-CCA')
+usvp                 :: rop: ≈2^168.4, red: ≈2^168.4, δ: 1.003473, β: 486, d: 3595, tag: usvp
+bdd                  :: rop: ≈2^167.0, red: ≈2^166.7, svp: ≈2^164.3, β: 480, η: 512, d: 3598, tag: bdd
+bdd_mitm_hybrid      :: rop: ≈2^nan, red: ≈2^nan, svp: ≈2^nan, β: 73, η: 2, ζ: 429, |S|: ≈2^inf, d: 1831, prob: ≈2^-14446.6, ↻: ≈2^nan, tag: hybrid
+dual                 :: rop: ≈2^171.6, mem: ≈2^112.5, m: 1900, β: 494, d: 3692, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^168.0, red: ≈2^168.0, guess: ≈2^157.3, β: 481, p: 10, ζ: 10, t: 30, β': 487, N: ≈2^100.8, m: 1792
+time 208s

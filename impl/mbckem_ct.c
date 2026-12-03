@@ -196,7 +196,10 @@ static inline uint64_t prg_u64(prg_t *g) {
 static void prg_free(prg_t *g) { EVP_MD_CTX_free(g->ctx); }
 
 /* CDT sampler for D_{Z,s} (Gaussian parameter s, std s/sqrt(2 pi)), tail cut at 14 std.
- * cdt[x] = floor(2^63 * Pr[|X| <= x]); entries are padded to a multiple of 8 with 2^63-1. */
+ * cdt[x] = (2^63-1) - round((2^63-1) * Pr[|X| > x]); the tail mass is summed from the far end, so that
+ * points whose mass is below 2^-64 get probability zero rather than a rounding remainder (this keeps the
+ * Renyi divergence to D_{Z,s} small; see the paper, Appendix A). Entries are padded to a multiple of 8
+ * with 2^63-1. */
 typedef struct { int n, npad; double s; int64_t *cdt; } cdt_t;
 static void cdt_init(cdt_t *t, double s) {
     double sd = s / sqrt(2 * M_PI); int n = (int)ceil(14 * sd) + 1, npad = (n + 7) & ~7;
@@ -204,8 +207,8 @@ static void cdt_init(cdt_t *t, double s) {
     for (int x = 0; x < n; x++) { w[x] = expl(-M_PI * (long double)x * x / ((long double)s * s)); tot += (x ? 2 : 1) * w[x]; }
     t->n = n; t->npad = npad; t->s = s;
     t->cdt = aligned_alloc(64, sizeof(int64_t) * npad);
-    long double acc = 0, top = 9223372036854775807.0L;
-    for (int x = 0; x < n; x++) { acc += (x ? 2 : 1) * w[x] / tot; long double v = acc * top; t->cdt[x] = v >= top ? INT64_MAX : (int64_t)v; }
+    long double tail = 0, top = 9223372036854775807.0L;
+    for (int x = n - 1; x >= 0; x--) { t->cdt[x] = INT64_MAX - (int64_t)roundl(tail * top); tail += (x ? 2 : 1) * w[x] / tot; }
     for (int x = n - 1; x < npad; x++) t->cdt[x] = INT64_MAX;
     free(w);
 }
